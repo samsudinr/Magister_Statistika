@@ -1,0 +1,19 @@
+ARSITEKTUR ANN
+======================================================================
+Lapis 1: Masukan -> Hidden 1       12288 -> 128    params  1,572,992  aktivasi: relu
+Lapis 2: Hidden 1 -> Keluaran        128 -> 3      params        387  aktivasi: softmax (di dalam cross-entropy)
+----------------------------------------------------------------------
+Jumlah hidden layer     : 1
+Neuron masukan          : 12288
+Neuron per hidden layer : [128]
+Neuron keluaran         : 3
+Fungsi aktivasi hidden  : relu
+Batch normalization     : False
+Dropout                 : 0.0
+Inisialisasi bobot      : he (bias = 0)
+Optimizer               : adam (lr=0.001, weight_decay=0.0)
+Scheduler               : none
+Loss                    : cross-entropy (label_smoothing=0.0, class_weights=False)
+Batch size / epoch maks : 64 / 100 (early stopping sabar 15)
+Data latih memakai aug. : False
+Total parameter (Linear): 1,573,379

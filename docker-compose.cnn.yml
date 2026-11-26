@@ -1,0 +1,52 @@
+services:
+  cnn_train:
+    build:
+      context: .
+      dockerfile: Dockerfile.cnn.gpu
+    image: odr-part3-gpu:latest
+    container_name: odr_part3_train
+    command: ["python", "train_cnn.py", "--experiments", "baseline", "optimized", "transfer"]
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  app_cnn:
+    build:
+      context: .
+      dockerfile: Dockerfile.cnn.gpu
+    image: odr-part3-gpu:latest
+    container_name: odr_part3_app
+    ports:
+      - "8503:8501"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+
+  notebook_cnn:
+    build:
+      context: .
+      dockerfile: Dockerfile.cnn.gpu
+    image: odr-part3-gpu:latest
+    container_name: odr_part3_notebook
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root",
+              "--ServerApp.token=${JUPYTER_TOKEN:-ganti-token-ini}"]
+    ports:
+      - "8889:8888"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./notebooks:/app/notebooks
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

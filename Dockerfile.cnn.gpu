@@ -1,0 +1,25 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    TF_CPP_MIN_LOG_LEVEL=2 \
+    TF_FORCE_GPU_ALLOW_GROWTH=true
+
+WORKDIR /app
+
+RUN pip install --upgrade pip
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+# TensorFlow dengan pustaka CUDA 12 di dalam wheel (driver NVIDIA host harus mendukung CUDA 12.5 atau lebih baru).
+# Sengaja TIDAK digabung dengan Dockerfile.gpu (PyTorch cu124) agar pustaka CUDA keduanya tidak bentrok.
+RUN pip install "tensorflow[and-cuda]>=2.16"
+
+COPY prepare_dataset.py app.py train_ann.py ann_tab.py train_cnn.py cnn_tab.py ./
+COPY notebooks ./notebooks
+
+EXPOSE 8501 8888
+
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]

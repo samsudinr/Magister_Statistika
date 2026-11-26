@@ -1,0 +1,89 @@
+{
+  "classes": [
+    "rendang",
+    "gado_gado",
+    "bakso"
+  ],
+  "audit_status": {
+    "kept": 597,
+    "duplicate_exact": 9,
+    "duplicate_near": 1
+  },
+  "images_per_split_per_class": {
+    "rendang": {
+      "test": 10,
+      "train": 45,
+      "unseen": 30,
+      "val": 9
+    },
+    "gado_gado": {
+      "test": 52,
+      "train": 239,
+      "unseen": 30,
+      "val": 52
+    },
+    "bakso": {
+      "test": 15,
+      "train": 70,
+      "unseen": 30,
+      "val": 15
+    }
+  },
+  "images_per_class_clean": {
+    "rendang": 94,
+    "gado_gado": 373,
+    "bakso": 130
+  },
+  "imbalance_ratio": 3.9680851063829787,
+  "normalized_entropy": 0.8345789499182747,
+  "class_weights": {
+    "rendang": 2.117021276595745,
+    "gado_gado": 0.5335120643431636,
+    "bakso": 1.5307692307692307
+  },
+  "normalization": {
+    "mean": [
+      0.419981,
+      0.369607,
+      0.293012
+    ],
+    "std": [
+      0.346796,
+      0.323689,
+      0.306703
+    ]
+  },
+  "augmented_images": 708,
+  "ann_array_file": "data/processed/arrays_64x64.npz",
+  "config": {
+    "raw_dir": "data/raw",
+    "out_dir": "data/processed",
+    "report_dir": "outputs",
+    "own_dir": "data/own",
+    "classes": [
+      "rendang",
+      "gado_gado",
+      "bakso"
+    ],
+    "image_size": 224,
+    "ann_size": 64,
+    "resize_mode": "pad",
+    "min_side": 64,
+    "dhash_threshold": 4,
+    "max_per_class": null,
+    "unseen_per_class": 30,
+    "val_ratio": 0.15,
+    "test_ratio": 0.15,
+    "augment_factor": 2,
+    "jpeg_quality": 95,
+    "seed": 42,
+    "export_ann": true
+  },
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "pillow": "13.0.0"
+  },
+  "elapsed_seconds": 43.04
+}

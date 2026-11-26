@@ -1,0 +1,62 @@
+services:
+  ann_train:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    image: odr-part2-gpu:latest
+    container_name: odr_part2_train
+    command: ["python", "train_ann.py", "--mode", "all", "--trials", "30", "--ablation"]
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./models:/app/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  app_gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    image: odr-part2-gpu:latest
+    container_name: odr_part2_app
+    ports:
+      - "8502:8501"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./models:/app/models
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  notebook_gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile.gpu
+    image: odr-part2-gpu:latest
+    container_name: odr_part2_notebook
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root",
+              "--ServerApp.token=${JUPYTER_TOKEN:-ganti-token-ini}"]
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./models:/app/models
+      - ./notebooks:/app/notebooks
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

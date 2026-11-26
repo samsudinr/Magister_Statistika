@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    image: odr-part1:latest
+    container_name: odr_part1_app
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    restart: unless-stopped
+
+  pipeline:
+    build: .
+    image: odr-part1:latest
+    container_name: odr_part1_pipeline
+    command: ["python", "prepare_dataset.py", "--raw-dir", "data/raw", "--out-dir", "data/processed"]
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    profiles: ["batch"]
+
+  notebook:
+    build: .
+    image: odr-part1:latest
+    container_name: odr_part1_notebook
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root",
+              "--ServerApp.token=${JUPYTER_TOKEN:-ganti-token-ini}"]
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+      - ./notebooks:/app/notebooks
+    profiles: ["notebook"]

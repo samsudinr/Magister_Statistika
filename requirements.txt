@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.1
+pillow>=10.0
+scikit-learn>=1.4
+matplotlib>=3.8
+streamlit>=1.40
+jupyterlab>=4.0

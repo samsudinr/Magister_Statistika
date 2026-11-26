@@ -1,0 +1,24 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+RUN pip install --upgrade pip
+
+# PyTorch dengan runtime CUDA 12.4 (sudah termasuk pustaka CUDA di dalam wheel).
+# Host hanya butuh driver NVIDIA dan NVIDIA Container Toolkit.
+# Jika driver server lebih tua atau lebih baru, ganti cu124 dengan cu121 atau cu126.
+RUN pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY prepare_dataset.py app.py train_ann.py ann_tab.py ./
+COPY notebooks ./notebooks
+
+EXPOSE 8501 8888
+
+CMD ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]

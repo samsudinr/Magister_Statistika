@@ -1,0 +1,22 @@
+{
+  "hidden": [
+    256,
+    128
+  ],
+  "activation": "leaky_relu",
+  "batchnorm": false,
+  "dropout": 0.5,
+  "init": "he",
+  "optimizer": "adam",
+  "lr": 0.00010933685580552451,
+  "weight_decay": 0.0002798403342235498,
+  "momentum": 0.9,
+  "batch_size": 32,
+  "epochs": 100,
+  "patience": 15,
+  "scheduler": "cosine",
+  "label_smoothing": 0.05,
+  "class_weights": true,
+  "use_aug": true,
+  "seed": 42
+}
