@@ -1,0 +1,4 @@
+model_a,model_b,b,c,p_value
+baseline,optimized,20,43,0.005152397042092064
+baseline,transfer_mobilenetv2,3,58,3.2857397358476703e-14
+optimized,transfer_mobilenetv2,8,40,3.3052667092192682e-06
