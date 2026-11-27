@@ -1,59 +1,59 @@
 {
   "classes": [
-    "rendang",
     "gado_gado",
-    "bakso"
+    "gudeg",
+    "nasi_goreng"
   ],
   "audit_status": {
-    "kept": 597,
-    "duplicate_exact": 9,
-    "duplicate_near": 1
+    "kept": 1425,
+    "duplicate_near": 31,
+    "duplicate_exact": 9
   },
   "images_per_split_per_class": {
-    "rendang": {
-      "test": 10,
-      "train": 45,
-      "unseen": 30,
-      "val": 9
-    },
     "gado_gado": {
-      "test": 52,
-      "train": 239,
+      "test": 51,
+      "train": 240,
       "unseen": 30,
       "val": 52
     },
-    "bakso": {
-      "test": 15,
-      "train": 70,
+    "gudeg": {
+      "test": 70,
+      "train": 324,
       "unseen": 30,
-      "val": 15
+      "val": 69
+    },
+    "nasi_goreng": {
+      "test": 80,
+      "train": 370,
+      "unseen": 30,
+      "val": 79
     }
   },
   "images_per_class_clean": {
-    "rendang": 94,
     "gado_gado": 373,
-    "bakso": 130
+    "gudeg": 493,
+    "nasi_goreng": 559
   },
-  "imbalance_ratio": 3.9680851063829787,
-  "normalized_entropy": 0.8345789499182747,
+  "imbalance_ratio": 1.4986595174262736,
+  "normalized_entropy": 0.9877397271930958,
   "class_weights": {
-    "rendang": 2.117021276595745,
-    "gado_gado": 0.5335120643431636,
-    "bakso": 1.5307692307692307
+    "gado_gado": 1.2734584450402144,
+    "gudeg": 0.9634888438133874,
+    "nasi_goreng": 0.8497316636851521
   },
   "normalization": {
     "mean": [
-      0.419981,
-      0.369607,
-      0.293012
+      0.420378,
+      0.359335,
+      0.282188
     ],
     "std": [
-      0.346796,
-      0.323689,
-      0.306703
+      0.348252,
+      0.321035,
+      0.302999
     ]
   },
-  "augmented_images": 708,
+  "augmented_images": 1868,
   "ann_array_file": "data/processed/arrays_64x64.npz",
   "config": {
     "raw_dir": "data/raw",
@@ -61,9 +61,9 @@
     "report_dir": "outputs",
     "own_dir": "data/own",
     "classes": [
-      "rendang",
       "gado_gado",
-      "bakso"
+      "gudeg",
+      "nasi_goreng"
     ],
     "image_size": 224,
     "ann_size": 64,
@@ -85,5 +85,5 @@
     "pandas": "3.1.1",
     "pillow": "13.0.0"
   },
-  "elapsed_seconds": 43.04
+  "elapsed_seconds": 91.51
 }
