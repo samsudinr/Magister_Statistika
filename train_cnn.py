@@ -807,7 +807,9 @@ def random_search(
             }
         )
         keras.backend.clear_session()
-    df = pd.DataFrame(rows).sort_values("val_accuracy", ascending=False)
+    df = pd.DataFrame(rows).sort_values(
+        ["val_accuracy", "val_loss"], ascending=[False, True]
+    )
     out = Path(cfg.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     df.to_csv(out / "random_search.csv", index=False)
